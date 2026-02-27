@@ -1,0 +1,11 @@
+[project]
+name = "Repo-Rover"
+enable_telemetry = false
+
+[UI]
+name = "Repo-Rover"
+description = "Chat with any GitHub repository using AI"
+default_theme = "dark"
+
+[meta]
+generated_by = "repo-rover"

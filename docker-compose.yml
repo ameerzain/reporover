@@ -1,0 +1,47 @@
+services:
+  # ── Repo-Rover App ──────────────────────────────────────────
+  # Connects to your existing Ollama container via its Docker network.
+  # Make sure Ollama is running: docker start ollama
+  repo-rover:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: repo-rover
+    ports:
+      - "8000:8000"
+    volumes:
+      - rover_repos:/app/repos
+      - rover_chroma:/app/chroma_db
+    environment:
+      - LLM_PROVIDER=${LLM_PROVIDER:-ollama}
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://ollama:11434}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-deepseek-r1:8b}
+      - OLLAMA_EMBED_MODEL=${OLLAMA_EMBED_MODEL:-nomic-embed-text}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-1.5-flash}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4o-mini}
+      - CHROMA_PERSIST_DIR=/app/chroma_db
+      - REPOS_DIR=/app/repos
+      - CHUNK_SIZE=${CHUNK_SIZE:-1500}
+      - CHUNK_OVERLAP=${CHUNK_OVERLAP:-200}
+    restart: unless-stopped
+    # develop:
+    #   watch:
+    #     - action: sync+restart
+    #       path: .
+    #       target: /app
+    #       ignore:
+    #         - .git
+    #         - __pycache__
+    #         - repos
+    #         - chroma_db
+    #         - .env
+    #         - .venv
+    #         - venv
+
+
+
+volumes:
+  rover_repos:
+  rover_chroma:
