@@ -8,12 +8,12 @@ Repo-Rover is a local-first, RAG-based AI agent that lets developers have natura
 
 ## ✨ Features
 
-- 🧠 **Agentic RAG Workflow** — Not a simple retrieval chain. A 5-node LangGraph `StateGraph` with self-correction loops
+- 🧠 **Agentic RAG Workflow** — Not a simple retrieval chain. A 6-node LangGraph `StateGraph` with self-correction loops
 - 🔄 **Self-Correcting Retrieval** — Automatically rewrites search queries when results aren't relevant
 - 🧭 **Code Navigation** — Follows `import` statements to fetch referenced files automatically
 - 🏠 **Local-First** — Runs entirely on your machine with Ollama (DeepSeek-R1)
 - 🐳 **Docker Ready** — Single `docker compose up` to launch everything
-- ☁️ **Cloud Fallback** — Optional OpenAI/GPT support via environment config
+- ☁️ **Cloud Fallback** — Optional OpenAI or Google Gemini support via environment config
 - 💬 **Chat UI** — Beautiful web interface powered by Chainlit
 - 📦 **Persistent Storage** — ChromaDB stores embeddings locally, so re-ingestion isn't needed
 
@@ -42,6 +42,7 @@ graph TD
 | **Router** | Classifies intent → vector search, direct file read, or LLM memory |
 | **Retriever** | Queries ChromaDB for semantically similar code chunks |
 | **Grader** | Evaluates retrieved docs for relevance; rewrites query if poor results (up to 2 retries) |
+| **Direct Read** | Reads a specific file by path when the user names a file explicitly |
 | **Navigator** | Follows `import`/`require` statements to fetch referenced files not in context |
 | **Generator** | Synthesizes the final answer with full code context |
 
@@ -108,11 +109,14 @@ All settings are managed via `.env`:
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `LLM_PROVIDER` | `ollama` | `ollama` for local, `openai` for cloud |
+| `LLM_PROVIDER` | `ollama` | `ollama` (local), `openai`, or `gemini` |
+| `OLLAMA_BASE_URL` | `http://localhost:11434` | Ollama API URL (use `http://ollama:11434` in Docker) |
 | `OLLAMA_MODEL` | `deepseek-r1:8b` | Ollama model for chat |
 | `OLLAMA_EMBED_MODEL` | `nomic-embed-text` | Ollama model for embeddings |
 | `OPENAI_API_KEY` | — | Required if `LLM_PROVIDER=openai` |
 | `OPENAI_MODEL` | `gpt-4o-mini` | OpenAI model name |
+| `GEMINI_API_KEY` | — | Required if `LLM_PROVIDER=gemini` |
+| `GEMINI_MODEL` | `gemini-2.5-flash` | Google Gemini model name |
 | `CHROMA_PERSIST_DIR` | `./chroma_db` | ChromaDB storage path |
 | `REPOS_DIR` | `./repos` | Cloned repositories storage |
 | `CHUNK_SIZE` | `1500` | Code chunk size (characters) |
